@@ -137,11 +137,67 @@ ___TEMPLATE_PARAMETERS___
         ]
       },
       {
+        "type": "GROUP",
+        "name": "requestSettings",
+        "displayName": "Request Settings",
+        "groupStyle": "ZIPPY_OPEN",
+        "subParams": [
+          {
+            "type": "SIMPLE_TABLE",
+            "name": "requestHeaders",
+            "displayName": "Custom Request Headers",
+            "help": "Optional header name/value pairs, for example Authorization. Use credentials intended for browser use. Requires a matching JSON Tag template and library. Duplicate names and reserved headers are rejected.",
+            "simpleTableColumns": [
+              {
+                "type": "TEXT",
+                "name": "name",
+                "displayName": "Header Name"
+              },
+              {
+                "type": "TEXT",
+                "name": "value",
+                "displayName": "Header Value"
+              }
+            ]
+          },
+          {
+            "type": "SELECT",
+            "name": "requestCredentials",
+            "displayName": "Request Credentials",
+            "simpleValueType": true,
+            "defaultValue": "include",
+            "selectItems": [
+              {
+                "value": "include",
+                "displayValue": "Include cookies (JSON Client)"
+              },
+              {
+                "value": "omit",
+                "displayValue": "Omit cookies"
+              },
+              {
+                "value": "same-origin",
+                "displayValue": "Same-origin cookies only"
+              }
+            ],
+            "help": "Keep Include for existing JSON Client integrations. Choose Omit if your endpoint must not receive cookies. Beacon uses fetch keepalive when custom headers or another credentials mode are configured."
+          },
+          {
+            "type": "CHECKBOX",
+            "name": "addKeepaliveHeader",
+            "checkboxText": "Add X-Keepalive-Request header",
+            "simpleValueType": true,
+            "defaultValue": true,
+            "help": "Keep enabled for JSON Client. Disable for endpoints whose CORS policy does not allow this header."
+          }
+        ]
+      },
+      {
         "type": "TEXT",
         "name": "enableDataCollection",
         "displayName": "Enable Data Collection",
         "simpleValueType": true,
-        "help": "This field can contain a variable which returns true or false and based on this, the whole Data Collection is enabled or disabled. This can be very handy to disable the data collection for bot traffic or based on a consent status if you don\u0027t want to use Blocking Trigger for this purpose.",
+        "help": "This field can contain a variable which returns true or false and based on this, the whole Data Collection is enabled or disabled. This can be very handy to disable the data collection for bot traffic or based on a consent status if you don't want to use Blocking Trigger for this purpose.",
         "defaultValue": true
       },
       {
@@ -243,7 +299,7 @@ ___TEMPLATE_PARAMETERS___
         "checkboxText": "Add Common Data",
         "simpleValueType": true,
         "defaultValue": true,
-        "help": "This checkbox let\u0027s you control if you want common data included in the JSON Tags which use this Settings Variable. The common data is useful to support basic functionalities of most Server Tags. If you wish to use your own data model instead, just uncheck the option.\n\nThe following common data will be included when the option is activated:\n \n\u003cul\u003e\n\u003cli\u003epage_location\u003c/li\u003e\n\u003cli\u003epage_path\u003c/li\u003e\n\u003cli\u003epage_hostname\u003c/li\u003e\n\u003cli\u003epage_referrer\u003c/li\u003e\n\u003cli\u003epage_title\u003c/li\u003e\n\u003cli\u003epage_encoding\u003c/li\u003e\n\u003cli\u003escreen_resolution\u003c/li\u003e \u003cli\u003eviewport_size\u003c/li\u003e\n\u003cli\u003elanguage\u003c/li\u003e\n\u003c/ul\u003e"
+        "help": "This checkbox let's you control if you want common data included in the JSON Tags which use this Settings Variable. The common data is useful to support basic functionalities of most Server Tags. If you wish to use your own data model instead, just uncheck the option.\n\nThe following common data will be included when the option is activated:\n \n<ul>\n<li>page_location</li>\n<li>page_path</li>\n<li>page_hostname</li>\n<li>page_referrer</li>\n<li>page_title</li>\n<li>page_encoding</li>\n<li>screen_resolution</li> <li>viewport_size</li>\n<li>language</li>\n</ul>"
       },
       {
         "type": "CHECKBOX",
@@ -392,6 +448,9 @@ return {
   pushResponseInDataLayer: data.pushResponseInDataLayer,
   dataLayerName: data.dataLayerName,
   dataLayerEventName: data.dataLayerEventName,
+  requestHeaders: data.requestHeaders,
+  requestCredentials: data.requestCredentials,
+  addKeepaliveHeader: data.addKeepaliveHeader,
   xGtmServerPreviewToken: data.xGtmServerPreviewToken
 };
 
