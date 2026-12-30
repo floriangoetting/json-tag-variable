@@ -37,6 +37,8 @@ The third Option is "Do not load library". If this option is selected, the JSON 
 #### Library Version
 If you select jsDelivr as Library Host, you need to specify the release version of JSON Tag. To find the available versions just check the Release Section within https://github.com/floriangoetting/json-tag.
 
+The version is stored in your variable, so it does not change when you update the templates. If the loaded library is too old for the JSON Tag template, the template shows a warning in the console while GTM Preview is active. This also applies to the hosting options without a version field.
+
 #### Library URL
 If you select the Self-hosted option, you need to specify the URL to the JSON Tag Library here. See details above under JSON Tag Library Hosting.
 

@@ -71,7 +71,7 @@ ___TEMPLATE_PARAMETERS___
           }
         ],
         "help": "If you select jsDelivr as Library Host, you need to specify the release version of JSON Tag. To find the available versions just check the Release Section within https://github.com/floriangoetting/json-tag.",
-        "defaultValue": "2.0.0"
+        "defaultValue": "2.1.0"
       },
       {
         "type": "TEXT",
@@ -146,7 +146,7 @@ ___TEMPLATE_PARAMETERS___
             "type": "SIMPLE_TABLE",
             "name": "requestHeaders",
             "displayName": "Custom Request Headers",
-            "help": "Optional header name/value pairs, for example Authorization. Use credentials intended for browser use. Requires a matching JSON Tag template and library. Duplicate names and reserved headers are rejected.",
+            "help": "Optional header name/value pairs, for example Authorization. Use credentials intended for browser use. Requires JSON Tag Library 2.1.0 or newer and a matching JSON Tag template. Duplicate names and reserved headers are rejected.",
             "simpleTableColumns": [
               {
                 "type": "TEXT",
