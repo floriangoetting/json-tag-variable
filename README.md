@@ -4,7 +4,7 @@
 
 The JSON Tag Settings Variable let's you configure Global Settings which are applied to all of your JSON Tags.
 
-With the help of JSON Tag you can send your own JSON Data from your client-side GTM to your server-side GTM Instance and set stable, long-lasting server-set first party cookies to identify visitors and sessions.
+JSON Tag sends JSON events to server-side GTM with JSON Client or directly to a compatible HTTP endpoint. JSON Client provides the optional server-side cookie and ID service.
 
 For a detailed guide please check the [Blogpost about JSON Tag & JSON Client](https://www.floriangoetting.de/en/json-tag-json-client-a-flexible-first-party-tracking-solution-for-ssgtm/?utm_source=github&utm_medium=social&utm_campaign=ssgtm-json-tag-json-client-first-party-tracking&utm_content=json-tag-variable-repo).
 
@@ -37,15 +37,17 @@ The third Option is "Do not load library". If this option is selected, the JSON 
 #### Library Version
 If you select jsDelivr as Library Host, you need to specify the release version of JSON Tag. To find the available versions just check the Release Section within https://github.com/floriangoetting/json-tag.
 
+The version is stored in your variable, so it does not change when you update the templates. If the loaded library is too old for the JSON Tag template, the template shows a warning in the console while GTM Preview is active. This also applies to the hosting options without a version field.
+
 #### Library URL
 If you select the Self-hosted option, you need to specify the URL to the JSON Tag Library here. See details above under JSON Tag Library Hosting.
 
 ### Dispatching Settings
 #### Endpoint Hostname
-Set the endpoint hostname of your server-side GTM Instance. It needs to be a https Domain as for example "https://www.domain.com".
+Set the hostname of your JSON ingestion endpoint or server-side GTM instance. It needs to be a https Domain as for example "https://www.domain.com".
 
 #### Endpoint Path
-Set the path where your JSON Client endpoint in your server-side GTM Instance is available. This needs to match with the path you configured in the JSON Client Settings at the server-side GTM. It could be something like "/sgtm/data".
+Set the path of your JSON ingestion endpoint. When using JSON Client, this must match its configured request path. It could be something like "/sgtm/data".
 
 ### Enable Data Collection
 This field can contain a variable which returns true or false and based on this, the whole Data Collection is enabled or disabled. This can be very handy to disable the data collection for bot traffic or based on a consent status if you don't want to use Blocking Trigger for this purpose.
@@ -57,13 +59,13 @@ The benefit of this setting is, that network traffic can be reduced. A potential
 #### Enable Base64 Encoding Fallback
 This option allows you to activate the Base64 encoding for cases where gzip compression is not available (e.g. webkit browsers or sendBeacon or fetch keepalive requests). If the enableGzip flag is not activatated from the template, this option has no effect.
 
-Base64 has the benefit, that it makes the payload unreadable which is a natural protection for many automatic SQL injection attempts. But it does not compress the size of the requests like gzip does.
+Base64 is an encoding only. It does not encrypt data, prevent injection attacks, or compress the payload.
 
 Please ensure updating JSON Client to the newest version before activating this checkbox. You will see requests to "/yourendpoint/ba" in the browser for base64 encoded requests.
 
 ### Event Batching Settings
 #### Enable Event Batching
-This checkbox allows you to enable or disable in-memory event batching. When batching is enabled, only events sent with the `fetch` method are queued on `window` and sent together after the configured delay. Failed `fetch` requests are added back to the in-memory queue and retried. Retries are capped by the "Event Batching Max Retries" setting (default: `3`). Once the limit is reached, automatic timer retries stop and queued events are retried when the next event is added. Events sent with `sendBeacon` and `fetchKeepalive` bypass the queue and are sent immediately. The queue is intentionally not persisted across full page reloads.
+This checkbox allows you to enable or disable in-memory event batching. When batching is enabled, only events sent with the `fetch` method are queued on `window` and sent together after the configured delay. Transiently failed `fetch` requests are added back to the in-memory queue and retried. Retries are capped by the "Event Batching Max Retries" setting (default: `3`). Once the limit is reached, automatic timer retries stop and queued events are retried when the next event is added. Events sent with `sendBeacon` and `fetchKeepalive` bypass the queue and are sent immediately. The queue is intentionally not persisted across full page reloads.
 
 #### Event Batching Delay
 Delay in milliseconds before queued events are flushed. If not specified, `150` is used.
@@ -116,6 +118,26 @@ You can define the name of the Data Layer Event here if you wish to use a differ
 ### Debugging Settings
 #### X-Gtm-Server-Preview Token
 This field allows you to specify the X-Gtm-Server-Preview header manually in order to be able to debug the requests in the ssGTM Preview Mode. The JSON Tag Library will use this token to add the X-Gtm-Server-Preview header to the requests. This could be a static value or a value read from a cookie where you store this information for example. Setting this field is normally not needed if you test in the same browser where the ssGTM Preview mode is running but it can be helpful if you test in one browser and use a different browser for the ssGTM Preview mode. It is also helpful when you want to debug App Webview Hits in the ssGTM Preview mode.
+
+### Request Settings
+
+#### Custom Request Headers
+Add header name/value pairs, for example `Authorization`. Values can use GTM
+variables. Header names must be unique. Browser-controlled headers and headers
+managed by the library cannot be overridden. Only use credentials intended to
+be visible in the browser.
+
+#### Request Credentials
+Choose **Include cookies**, **Omit cookies**, or **Same-origin cookies only**.
+Include is the default for existing JSON Client integrations.
+
+#### Add X-Keepalive-Request Header
+Enabled by default for JSON Client. Disable it if your endpoint does not accept
+this header.
+
+Custom request settings require a matching JSON Tag template and library.
+When custom headers or cookie settings cannot be sent with Beacon, the library
+uses Fetch Keepalive instead, with ordinary Fetch as a fallback.
 
 ## How to contribute to the Template
 Contributions to any of the Templates are highly welcome! The process to contribute works like this:
